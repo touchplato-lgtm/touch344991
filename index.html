@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>נויה דיזיין | סטודיו לעיצוב פנים פרימיום</title>
+    <meta name="description" content="סטודיו לעיצוב פנים - נויה דיזיין. עיצוב חללי מגורים ומשרדים בסגנון מודרני-חם. ליווי מלא, אישי ומדויק משלב הסקיצה ועד מסירת המפתח.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;500;600;700&family=Rubik:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Premium Color Palette */
+            --color-dark: #161819;
+            --color-dark-muted: #2a2e30;
+            --color-gold: #c5a278;
+            --color-gold-hover: #b08d64;
+            --color-gold-light: rgba(197, 162, 120, 0.1);
+            --color-light: #fbfaf8;
+            --color-white: #ffffff;
+            --color-text: #4a4d50;
+            --color-text-light: #767a7d;
+            
+            /* Typography System */
+            --font-heading: 'Rubik', sans-serif;
+            --font-body: 'Assistant', sans-serif;
+            
+            --text-xs: clamp(0.75rem, 0.8vw + 0.5rem, 0.875rem);
+            --text-sm: clamp(0.875rem, 1vw + 0.5rem, 1rem);
+            --text-base: clamp(1rem, 1.2vw + 0.5rem, 1.125rem);
+            --text-lg: clamp(1.125rem, 1.5vw + 0.5rem, 1.25rem);
+            --text-xl: clamp(1.25rem, 2vw + 0.5rem, 1.5rem);
+            
+            --heading-3: clamp(1.5rem, 2.5vw + 1rem, 2rem);
+            --heading-2: clamp(2rem, 4vw + 1rem, 3rem);
+            --heading-1: clamp(2.5rem, 6vw + 1rem, 4.5rem);
+            
+            /* Spacing & Layout */
+            --section-padding-y: clamp(4rem, 8vw, 8rem);
+            --container-padding: 5%;
+            --max-width: 1200px;
+            --max-width-narrow: 800px;
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-pill: 100px;
+            
+            /* Effects */
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 20px 40px rgba(0, 0, 0, 0.08);
+            --shadow-glow: 0 0 30px rgba(197, 162, 120, 0.2);
+            --transition-fast: 0.2s ease;
+            --transition-smooth: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Reset & Base */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; font-size: 16px; }
+        body {
+            font-family: var(--font-body);
+            background-color: var(--color-light);
+            color: var(--color-text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            color: var(--color-dark);
+            line-height: 1.15;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        h1 { font-size: var(--heading-1); margin-bottom: 1.5rem; }
+        h2 { font-size: var(--heading-2); margin-bottom: 1rem; }
+        h3 { font-size: var(--heading-3); margin-bottom: 0.75rem; }
+        p { font-size: var(--text-base); margin-bottom: 1.5rem; }
+        a { text-decoration: none; color: inherit; transition: var(--transition-fast); }
+        img { max-width: 100%; height: auto; display: block; }
+        strong { font-weight: 700; color: var(--color-dark); }
+
+        /* Layout Utilities */
+        .container {
+            width: 100%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 var(--container-padding);
+        }
+        .container-narrow {
+            max-width: var(--max-width-narrow);
+        }
+        .text-center { text-align: center; }
+        .highlight { color: var(--color-gold); }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2.5rem;
+            font-family: var(--font-heading);
+            font-size: var(--text-lg);
+            font-weight: 600;
+            border-radius: var(--radius-pill);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            border: none;
+            text-align: center;
+            line-height: 1;
+            gap: 0.5rem;
+        }
+        .btn-primary {
+            background-color: var(--color-gold);
+            color: var(--color-white);
+            box-shadow: 0 4px 15px rgba(197, 162, 120, 0.3);
+        }
+        .btn-primary:hover {
+            background-color: var(--color-gold-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(197, 162, 120, 0.4);
+        }
+        .btn-dark {
+            background-color: var(--color-dark);
+            color: var(--color-white);
+        }
+        .btn-dark:hover {
+            background-color: #000;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Animations */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Header --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1rem 0;
+            z-index: 100;
+            transition: var(--transition-smooth);
+            background: rgba(22, 24, 25, 0);
+        }
+        header.scrolled {
+            background: rgba(251, 250, 248, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-sm);
+            padding: 0.75rem 0;
+        }
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--color-white);
+            letter-spacing: -0.03em;
+            transition: var(--transition-smooth);
+        }
+        header.scrolled .logo { color: var(--color-dark); }
+        .logo span { color: var(--color-gold); }
+        .header-btn {
+            padding: 0.75rem 1.75rem;
+            font-size: var(--text-sm);
+        }
+        header.scrolled .header-btn-light {
+            background-color: var(--color-dark);
+            color: var(--color-white);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: calc(var(--section-padding-y) + 4rem) 0 var(--section-padding-y);
+            background: url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&q=85&w=2000') center/cover no-repeat;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to left, rgba(22, 24, 25, 0.92) 0%, rgba(22, 24, 25, 0.6) 100%);
+            z-index: 1;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            color: var(--color-white);
+        }
+        .hero h1 {
+            color: var(--color-white);
+            text-wrap: balance;
+        }
+        .hero p {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: var(--text-xl);
+            margin-bottom: 2.5rem;
+            font-weight: 400;
+            max-width: 600px;
+        }
+        .hero-cta-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+        .trust-micro {
+            font-size: var(--text-sm);
+            color: rgba(255, 255, 255, 0.6);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .trust-micro svg { width: 16px; height: 16px; fill: var(--color-gold); }
+
+        /* --- Problem & Agitation --- */
+        .problem-section {
+            padding: var(--section-padding-y) 0;
+            background-color: var(--color-white);
+        }
+        .problem-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .problem-content h2 { margin-bottom: 1.5rem; }
+        .problem-text-box {
+            font-size: var(--text-lg);
+            color: var(--color-text);
+            padding: 3rem;
+            background: var(--color-light);
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(0,0,0,0.03);
+            box-shadow: var(--shadow-sm);
+            margin-top: 2rem;
+        }
+        .problem-text-box p:last-child { margin-bottom: 0; }
+        .strong-transition {
+            display: block;
+            margin-top: 1.5rem;
+            font-size: var(--text-xl);
+            font-weight: 700;
+            color: var(--color-dark);
+            font-family: var(--font-heading);
+        }
+
+        /* --- Benefits (Bento Style) --- */
+        .benefits-section {
+            padding: var(--section-padding-y) 0;
+            background-color: var(--color-light);
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            max-width: 700px;
+            margin-inline: auto;
+        }
+        .section-header p {
+            font-size: var(--text-lg);
+            color: var(--color-text-light);
+        }
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        .benefit-card {
+            background: var(--color-white);
+            padding: 3rem 2.5rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(0,0,0,0.02);
+            transition: var(--transition-smooth);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--color-gold-light);
+        }
+        .icon-wrapper {
+            width: 64px;
+            height: 64px;
+            background: var(--color-gold-light);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: var(--color-gold);
+            transition: var(--transition-smooth);
+        }
+        .benefit-card:hover .icon-wrapper {
+            background: var(--color-gold);
+            color: var(--color-white);
+        }
+        .icon-wrapper svg { width: 32px; height: 32px; stroke-width: 1.5; stroke: currentColor; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+        .benefit-card h3 { font-size: 1.5rem; margin-bottom: 1rem; color: var(--color-dark); }
+        .benefit-card p { margin: 0; color: var(--color-text); }
+
+        /* --- Social Proof --- */
+        .proof-section {
+            padding: var(--section-padding-y) 0;
+            background-color: var(--color-white);
+        }
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+        .testimonial-card {
+            padding: 2.5rem;
+            border-radius: var(--radius-lg);
+            background: var(--color-light);
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+        .stars { color: var(--color-gold); font-size: 1.25rem; margin-bottom: 1rem; letter-spacing: 2px; }
+        .testimonial-text {
+            font-size: var(--text-lg);
+            color: var(--color-dark);
+            font-weight: 500;
+            line-height: 1.5;
+            margin-bottom: 2rem;
+        }
+        .testimonial-author {
+            font-weight: 700;
+            font-family: var(--font-heading);
+            color: var(--color-text-light);
+            font-size: var(--text-sm);
+        }
+        .stats-banner {
+            display: flex;
+            justify-content: center;
+            gap: clamp(2rem, 5vw, 6rem);
+            margin-top: 5rem;
+            padding-top: 4rem;
+            border-top: 1px solid rgba(0,0,0,0.05);
+            flex-wrap: wrap;
+        }
+        .stat-item { text-align: center; }
+        .stat-num {
+            font-size: clamp(2.5rem, 4vw, 3.5rem);
+            font-weight: 800;
+            font-family: var(--font-heading);
+            color: var(--color-gold);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+        .stat-text {
+            font-size: var(--text-base);
+            color: var(--color-text-light);
+            font-weight: 500;
+        }
+
+        /* --- The Offer (Premium Dark Card) --- */
+        .offer-section {
+            padding: var(--section-padding-y) 0;
+            background-color: var(--color-light);
+        }
+        .offer-box {
+            background: var(--color-dark);
+            color: var(--color-white);
+            padding: clamp(3rem, 6vw, 5rem);
+            border-radius: var(--radius-lg);
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .offer-box::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 4px;
+            background: linear-gradient(90deg, var(--color-gold) 0%, transparent 100%);
+        }
+        .offer-label {
+            display: inline-block;
+            background: rgba(197, 162, 120, 0.15);
+            color: var(--color-gold);
+            padding: 0.4rem 1.2rem;
+            border-radius: var(--radius-pill);
+            font-size: var(--text-sm);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.05em;
+        }
+        .offer-box h2 { color: var(--color-white); margin-bottom: 1.5rem; }
+        .offer-box p {
+            color: rgba(255,255,255,0.7);
+            font-size: var(--text-lg);
+            max-width: 650px;
+            margin: 0 auto 2.5rem;
+        }
+        .offer-box strong { color: var(--color-white); font-weight: 600; }
+
+        /* --- Conversion Zone --- */
+        .conversion-section {
+            padding: var(--section-padding-y) 0;
+            background-color: var(--color-white);
+            position: relative;
+        }
+        .form-wrapper {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--color-white);
+            padding: clamp(2rem, 5vw, 4rem);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            border: 1px solid rgba(0,0,0,0.04);
+        }
+        .form-header { text-align: center; margin-bottom: 2.5rem; }
+        .form-group { margin-bottom: 1.5rem; position: relative; }
+        .form-control {
+            width: 100%;
+            padding: 1.25rem 1.5rem;
+            border: 2px solid #edf0f2;
+            border-radius: var(--radius-md);
+            font-family: var(--font-body);
+            font-size: var(--text-base);
+            background: #fafbfc;
+            transition: var(--transition-smooth);
+            color: var(--color-dark);
+        }
+        .form-control::placeholder { color: #9aa0a6; }
+        .form-control:focus {
+            outline: none;
+            border-color: var(--color-gold);
+            background: var(--color-white);
+            box-shadow: 0 0 0 4px var(--color-gold-light);
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 1.25rem;
+            font-size: var(--text-lg);
+            margin-top: 1rem;
+            border-radius: var(--radius-md);
+        }
+        .trust-lock {
+            text-align: center;
+            font-size: var(--text-sm);
+            color: var(--color-text-light);
+            margin-top: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        .trust-lock svg { width: 14px; height: 14px; fill: currentColor; }
+
+        /* Success State */
+        #success-message {
+            display: none;
+            text-align: center;
+            padding: 2rem 0;
+        }
+        .success-icon {
+            width: 80px; height: 80px;
+            background: rgba(76, 175, 80, 0.1);
+            color: #4caf50;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 1.5rem;
+        }
+        .success-icon svg { width: 40px; height: 40px; fill: currentColor; }
+
+        /* --- Footer --- */
+        footer {
+            background: var(--color-dark);
+            color: rgba(255,255,255,0.6);
+            padding: 5rem 0 2rem;
+            font-size: var(--text-sm);
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+        .footer-col h4 {
+            color: var(--color-white);
+            margin-bottom: 1.5rem;
+            font-size: var(--text-lg);
+        }
+        .footer-col p, .footer-col a {
+            margin-bottom: 0.75rem;
+            display: block;
+            color: rgba(255,255,255,0.7);
+        }
+        .footer-col a:hover { color: var(--color-gold); }
+        .social-links { display: flex; gap: 1rem; margin-top: 1rem; }
+        .social-links a {
+            width: 44px; height: 44px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.05);
+            display: flex; align-items: center; justify-content: center;
+            transition: var(--transition-fast);
+        }
+        .social-links a:hover {
+            background: var(--color-gold);
+            color: var(--color-white);
+            transform: translateY(-2px);
+        }
+        .social-links svg { width: 20px; height: 20px; fill: currentColor; }
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 2rem;
+            text-align: center;
+        }
+
+        /* --- Floating WhatsApp --- */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            width: 60px; height: 60px;
+            background-color: #25d366;
+            color: #fff;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+            z-index: 99;
+            transition: var(--transition-smooth);
+            animation: float-pulse 2s infinite;
+        }
+        .whatsapp-float:hover { transform: scale(1.05) translateY(-2px); }
+        .whatsapp-float svg { width: 32px; height: 32px; fill: currentColor; }
+        @keyframes float-pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        /* --- Mobile Adjustments --- */
+        @media (max-width: 768px) {
+            .hero { text-align: center; }
+            .hero::before {
+                background: linear-gradient(to bottom, rgba(22, 24, 25, 0.7) 0%, rgba(22, 24, 25, 0.95) 100%);
+            }
+            .hero-cta-wrapper { align-items: center; width: 100%; }
+            .hero .btn { width: 100%; }
+            .problem-text-box { padding: 2rem 1.5rem; }
+            .stats-banner { gap: 2rem; }
+            .stat-item { width: 40%; }
+            .footer-grid { text-align: center; gap: 2rem; }
+            .social-links { justify-content: center; }
+            .whatsapp-float { bottom: 20px; left: 20px; width: 54px; height: 54px; }
+            .whatsapp-float svg { width: 28px; height: 28px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="container header-inner">
+            <div class="logo">נויה<span>דיזיין</span></div>
+            <a href="https://wa.me/972529876543" target="_blank" class="btn btn-primary header-btn header-btn-light">דברו איתנו</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content reveal-up">
+                <h1>הדירה החדשה שלכם, מעוצבת עד הפרט האחרון. <span class="highlight">בלי הכאב ראש בדרך.</span></h1>
+                <p>אנחנו מעצבים חללי מגורים מודרניים-חמים שמרגישים כמו בית, עם פונקציונליות מדויקת לחיים שלכם. ליווי מלא משלב התכנון ועד למסירת המפתח.</p>
+                
+                <div class="hero-cta-wrapper">
+                    <a href="#lead-section" class="btn btn-primary">
+                        קבלו סקיצה וייעוץ ללא עלות
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                    </a>
+                    <div class="trust-micro">
+                        <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+                        <span>ללא התחייבות • פגישה במשרד או בזום</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem & Agitation -->
+    <section class="problem-section">
+        <div class="container container-narrow reveal-up">
+            <div class="problem-content">
+                <h2>קניתם דירה? מזל טוב.<br>עכשיו מתחיל הלחץ.</h2>
+                <div class="problem-text-box">
+                    <p>עשרות החלטות קריטיות, התנהלות מול קבלנים, בחירת חומרים מדויקת, ותקציב שעלול לצאת משליטה בקלות. רוב האנשים מוצאים את עצמם מבזבזים שעות ארוכות, כסף מיותר והמון אנרגיה, רק כדי לקבל בסוף תוצאה שמרגישה "כמעט".</p>
+                    <span class="strong-transition">זה לא חייב להיות ככה. תנו לנו לנהל את זה עבורכם.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits-section">
+        <div class="container">
+            <div class="section-header reveal-up">
+                <h2>עיצוב פרימיום בראש שקט.<br>אנחנו דואגים להכל.</h2>
+                <p>הגישה שלנו שמה אתכם במרכז. אתם ממשיכים בשגרת החיים שלכם, בזמן שאנחנו הופכים את החזון למציאות מוחשית.</p>
+            </div>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card reveal-up">
+                    <div class="icon-wrapper">
+                        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                    </div>
+                    <h3>ליווי מקצה לקצה</h3>
+                    <p>מהסקיצה הראשונה ועד להנחת העציץ האחרון. ניהול פרויקט מקיף שחוסך לכם זמן יקר ומונע טעויות.</p>
+                </div>
+                
+                <div class="benefit-card reveal-up" style="transition-delay: 0.1s;">
+                    <div class="icon-wrapper">
+                        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+                    </div>
+                    <h3>ניהול קבלנים ורכש</h3>
+                    <p>פיקוח צמוד בשטח מול כל אנשי המקצוע ורכישת חומרים מספקים בארץ ובעולם, תחת מסגרת תקציב קפדנית.</p>
+                </div>
+                
+                <div class="benefit-card reveal-up" style="transition-delay: 0.2s;">
+                    <div class="icon-wrapper">
+                        <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                    </div>
+                    <h3>סגנון מודרני-חם</h3>
+                    <p>שילוב עדין ומדויק בין אסתטיקה עכשווית ונקייה לבין חומרים טבעיים שיוצרים תחושה ביתית, יוקרתית ומזמינה.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof -->
+    <section class="proof-section">
+        <div class="container container-narrow">
+            <div class="section-header reveal-up">
+                <h2>לקוחות שכבר עשו את הצעד</h2>
+            </div>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card reveal-up">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"נויה הפכה את הדירה שלנו לבית חלומות! כל פרט מדויק. התהליך היה שקוף ורגוע לחלוטין, הרגשנו שיש על מי לסמוך בעיניים עצומות."</p>
+                    <p class="testimonial-author">מיכל ורון דוד</p>
+                </div>
+                
+                <div class="testimonial-card reveal-up" style="transition-delay: 0.1s;">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"תהליך מקצועי ונעים, התוצאה מדהימה הרבה מעבר לציפיות. ממליצה בחום לכל מי שמחפש מעצבת עם עין לפרטים שדואגת להכל."</p>
+                    <p class="testimonial-author">שירה אביב</p>
+                </div>
+            </div>
+
+            <div class="stats-banner reveal-up">
+                <div class="stat-item">
+                    <div class="stat-num">200+</div>
+                    <div class="stat-text">פרויקטים שהושלמו</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num">100%</div>
+                    <div class="stat-text">מחויבות מלאה לתוצאה</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Offer -->
+    <section class="offer-section">
+        <div class="container container-narrow">
+            <div class="offer-box reveal-up">
+                <span class="offer-label">מתנה למצטרפים החודש</span>
+                <h2>הצעד הראשון לבית החלומות שלכם – עלינו.</h2>
+                <p>השאירו פרטים וקבלו <strong>פגישת ייעוץ ראשונית חינם</strong>, פלוס בניית <strong>הדמיית 3D</strong> שתראה לכם בדיוק איך החלל שלכם יכול להיראות. ללא כל התחייבות מצידכם.</p>
+                <a href="#lead-section" class="btn btn-primary" style="margin-top: 1rem;">
+                    שלחו לי הדמיה וייעוץ ללא עלות
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conversion Zone -->
+    <section class="conversion-section" id="lead-section">
+        <div class="container">
+            <div class="form-wrapper reveal-up">
+                <div id="form-content">
+                    <div class="form-header">
+                        <h2>בואו נתכנן את הבית הבא שלכם</h2>
+                        <p style="color: var(--color-text-light);">השאירו פרטים וניצור קשר בהקדם לתיאום פגישה</p>
+                    </div>
+                    
+                    <form id="lead-form">
+                        <div class="form-group">
+                            <input type="text" id="name" name="name" class="form-control" placeholder="שם מלא" required autocomplete="name">
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" id="phone" name="phone" class="form-control" placeholder="מספר טלפון נייד" required autocomplete="tel">
+                        </div>
+                        <div class="form-group">
+                            <input type="email" id="email" name="email" class="form-control" placeholder="כתובת אימייל" required autocomplete="email">
+                        </div>
+                        <button type="submit" id="submit-btn" class="btn btn-primary submit-btn">
+                            קבלו סקיצה ותכנון ראשוני עכשיו
+                        </button>
+                        
+                        <div class="trust-lock">
+                            <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
+                            הפרטים שלכם שמורים אצלנו. ללא ספאם.
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Success Message -->
+                <div id="success-message">
+                    <div class="success-icon">
+                        <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                    </div>
+                    <h3 style="margin-bottom: 0.5rem;">הפרטים התקבלו בהצלחה!</h3>
+                    <p style="color: var(--color-text-light); font-size: var(--text-base);">תודה רבה. צוות הסטודיו ייצור איתכם קשר בהקדם לתיאום פגישת הייעוץ.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>נויה דיזיין</h4>
+                    <p>סטודיו לעיצוב פנים פרימיום.</p>
+                    <p>עיצוב מודרני-חם לחיים אמיתיים.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>יצירת קשר</h4>
+                    <a href="tel:0529876543" dir="ltr" style="display:inline-block;">052-9876543</a>
+                    <a href="mailto:noya@noyadesign.co.il">noya@noyadesign.co.il</a>
+                </div>
+                <div class="footer-col">
+                    <h4>שעות פעילות</h4>
+                    <p>א׳-ה׳ 09:00 - 18:00</p>
+                    <p>ו׳ בתיאום מראש</p>
+                </div>
+                <div class="footer-col">
+                    <h4>עקבו אחרינו</h4>
+                    <div class="social-links">
+                        <a href="#" target="_blank" aria-label="Facebook">
+                            <svg viewBox="0 0 24 24"><path d="M18.77,7.46H14.5v-1.9c0-.9.6-1.1,1-1.1h3V.5h-4.33C10.24.5,9.5,3.44,9.5,5.32v2.15h-3v4h3v12h5v-12h3.85l.42-4Z"/></svg>
+                        </a>
+                        <a href="#" target="_blank" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24"><path d="M12,2.16c3.2,0,3.58,0,4.85.07,3.25.15,4.77,1.69,4.92,4.92.06,1.27.07,1.65.07,4.85s0,3.58-.07,4.85c-.15,3.23-1.66,4.77-4.92,4.92-1.27.06-1.64.07-4.85.07s-3.58,0-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92-.06-1.27-.07-1.64-.07-4.85s0-3.58.07-4.85C2.38,3.92,3.9,2.38,7.15,2.23,8.42,2.18,8.8,2.16,12,2.16ZM12,0C8.74,0,8.33,0,7.05.07c-4.27.2-6.78,2.71-7,7C0,8.33,0,8.74,0,12s0,3.67.07,4.95c.2,4.27,2.71,6.78,7,7C8.33,24,8.74,24,12,24s3.67,0,4.95-.07c4.27-.2,6.78-2.71,7-7C24,15.67,24,15.26,24,12s0-3.67-.07-4.95c-.2-4.27-2.71-6.78-7-7C15.67,0,15.26,0,12,0Zm0,5.84A6.16,6.16,0,1,0,18.16,12,6.16,6.16,0,0,0,12,5.84ZM12,16a4,4,0,1,1,4-4A4,4,0,0,1,12,16ZM18.41,4.15a1.44,1.44,0,1,0,1.44,1.44A1.44,1.44,0,0,0,18.41,4.15Z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2024 נויה דיזיין. כל הזכויות שמורות.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/972529876543" class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    </a>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // Header Scroll Effect
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            // Scroll Reveal Animation
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal-up').forEach(el => {
+                observer.observe(el);
+            });
+
+            // Form Submission
+            const form = document.getElementById('lead-form');
+            const submitBtn = document.getElementById('submit-btn');
+            const formContent = document.getElementById('form-content');
+            const successMsg = document.getElementById('success-message');
+            const webhookUrl = 'https://hook.eu2.make.com/1os561z54n0essej9im60ywk6vsbfx9d';
+
+            if(form) {
+                form.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    
+                    const formData = new FormData(form);
+                    const data = Object.fromEntries(formData.entries());
+                    
+                    data.source = 'Premium Landing Page';
+                    data.timestamp = new Date().toISOString();
+
+                    const originalBtnText = submitBtn.innerText;
+                    submitBtn.innerText = 'מעבד נתונים...';
+                    submitBtn.disabled = true;
+                    submitBtn.style.opacity = '0.8';
+
+                    try {
+                        const response = await fetch(webhookUrl, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(data)
+                        });
+
+                        if (response.ok) {
+                            formContent.style.display = 'none';
+                            successMsg.style.display = 'block';
+                            setTimeout(() => {
+                                successMsg.style.opacity = '1';
+                                successMsg.style.transform = 'translateY(0)';
+                            }, 50);
+                        } else {
+                            throw new Error('Network error');
+                        }
+                    } catch (error) {
+                        console.error('Submission Error:', error);
+                        submitBtn.innerText = 'אירעה שגיאה. נסו שוב.';
+                        submitBtn.disabled = false;
+                        submitBtn.style.opacity = '1';
+                        
+                        setTimeout(() => {
+                            submitBtn.innerText = originalBtnText;
+                        }, 3000);
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
